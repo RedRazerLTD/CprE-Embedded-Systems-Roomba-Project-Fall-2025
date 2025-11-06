@@ -1,0 +1,197 @@
+/**
+ * lab6_template_extra_help.c
+ *
+ * Description: This is file is meant for those that would like a little
+ *              extra help with formatting their code.
+ *
+ */
+
+#define _RESET 0
+#define _PART1 0
+#define _PART2 0
+#define _PART3 0
+#define _PART4 1
+
+#include <stdint.h>
+#include <stdbool.h>
+#include "timer.h"
+#include "lcd.h"
+#include <inc/tm4c123gh6pm.h>
+#include "driverlib/interrupt.h"
+#include "uart.h"
+#include "cyBot_Scan.h"
+#include "string.h"
+#include "open_interface.h"
+#include "movement.h"
+
+#if _RESET
+#include "Simulation_User Files_resetSimulation.h"
+#endif
+
+// Adding global volatile varibles for communcating between 
+// your Interupt Service Routine, and your non-interupt code.
+
+volatile  char uart_data;  // Your UART interupt code can place read data here
+volatile  char flag;       // Your UART interupt can update this flag
+                           // to indicate that it has placed new data
+                           // in uart_data                     
+
+
+void main()
+{
+#if _RESET
+    resetSimulationBoard();
+#else
+
+    timer_init();
+    lcd_init();
+
+#if _PART1      // Receive and display text
+    uart_init(115200);     // or 9600 depending on PuTTY
+    lcd_clear();
+    lcd_printf("Ready");
+
+    char buffer[21];       // 20 chars + null terminator
+    int count = 0;
+
+    while (1) {
+        char c = uart_receive();  // get char from PuTTY
+
+        // show live char and counter on LCD
+        lcd_clear();
+        lcd_printf("Char: %c\nCount: %d", (c=='\r') ? ' ' : c, count+1);
+
+        // stop counting at 20 or Enter key
+        if (c == '\r' || count == 20) {
+            buffer[count] = '\0';
+            lcd_clear();
+            lcd_printf("%s", buffer);
+            count = 0;
+        } else {
+            buffer[count] = c;
+            count++;
+        }
+    }
+
+
+#endif
+
+#if _PART2      // Echo Received Character
+    uart_init(115200);        // or 9600 if your setup needs it
+    lcd_clear();
+    lcd_printf("Echo ready");
+
+    while (1) {
+        char c = uart_receive();       // wait for a byte from PuTTY
+
+        if (c == '\r') {               // PuTTY sends CR on Enter
+          uart_sendChar('\r');         // echo CR
+          uart_sendChar('\n');         // plus LF so PuTTY advances line
+        } else {
+            uart_sendChar(c);          // echo normal characters
+        }
+    }
+
+#endif
+
+#if _PART3 // Receive and send characters using interrupts.
+    uart_init(115200);
+        uart_interrupt_init();
+        lcd_clear();
+        lcd_printf("UART1 IRQ echo");
+
+        // Main loop: no polling; just react when ISR sets flag
+        char buf[21]; int n = 0;
+        while (1) {
+            if (flag) {
+                flag = 0;
+                char c = uart_data;
+
+                // (Optional) keep Part 1 LCD behavior using interrupt-driven RX
+                if (c == '\n') continue;
+                if (c == '\r' || n == 20) {
+                    buf[n] = '\0';
+                    lcd_clear();
+                    lcd_printf("%s", buf);
+                    n = 0;
+                } else {
+                    buf[n++] = c;
+                    // live debug if you want:
+                    // lcd_clear(); lcd_printf("Char:%c Cnt:%d", c, n);
+                }
+            }
+        }
+ 
+#endif
+
+#if _PART4 // 180 Scan and manual driving
+        uart_init(115200);
+        cyBOT_init_Scan(0b0111);
+        oi_t *sensor_data = oi_alloc();
+        //cyBOT_SERVO_cal();
+        oi_init(sensor_data);
+        right_calibration_value=253750;
+        left_calibration_value=1256500;
+        lcd_clear();
+            lcd_printf("Part 4 Ready");
+            uart_sendStr("\r\nAngle\tPING(m)\tIR(m)\r\n");
+
+            while (1) {
+                char c = uart_receive();
+                uart_sendChar(c);  // echo command
+
+                switch (c) {
+
+                // ----- Perform 180° Scan -----
+                case 'm': {
+                    uart_sendStr("\r\nScanning 180 degrees...\r\n");
+
+                    cyBOT_Scan_t scan;
+                        int angle,j;
+                    for (angle = 0; angle <= 180; angle += 2) {
+                        float ir_sum = 0;
+                        int samples = 3; // average three IR readings
+                        for  (j = 0; j < samples; j++){
+                        cyBOT_Scan(angle, &scan);
+                        ir_sum += scan.IR_raw_val;
+                      }
+
+                        float ir_avg = ir_sum / samples;
+
+         // ---- Adjust these constants if you recalibrated IR ----
+                        float ir_m = 8830.2f * powf(ir_avg, -1.421f);
+                        float ping_m = scan.sound_dist / 100.0f; // convert cm-m
+
+                                        char buf[50];
+                                        sprintf(buf, "%3d\t%.2f\t%.2f\r\n", angle, ping_m, ir_m);
+                                        uart_sendStr(buf);
+                                    }
+                    uart_sendStr("\r\nScan complete.\r\n");
+                    break;
+                }
+
+                // ----- Manual Drive Controls -----
+                case 'w':
+                    move_forward(sensor_data, 50,100);
+                    break;
+                case 's':
+                    move_backward(sensor_data, 50,100);
+                    break;
+                case 'a':
+                    turn_counterclockwise(sensor_data, 93);
+                    break;
+                case 'd':
+                    turn_clockwise(sensor_data, 93);
+                    break;
+
+                default:
+                    oi_setWheels(0, 0);
+                    break;
+                }
+
+                oi_setWheels(0, 0);   // safety stop after each command
+            }
+        #endif
+        #endif  // _PART4
+
+}

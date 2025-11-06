@@ -1,0 +1,132 @@
+#include "button.h"
+#include "timer.h"
+#include "lcd.h"
+#include "cyBot_uart.h"
+#include "cyBot_Scan.h"
+#include "open_interface.h"
+#include "movement.h"
+#include "math.h"
+
+#define IR_A 3136306.0
+#define IR_B -1.609
+
+float ir_distance(float ir_raw) {
+    return IR_A * pow(ir_raw, IR_B);
+}
+
+int main(void) {
+    button_init();
+    lcd_init();
+    init_button_interrupts();
+    cyBot_uart_init_clean();
+
+    SYSCTL_RCGCGPIO_R |= (1 << 1);
+    timer_waitMillis(1);
+    GPIO_PORTB_AFSEL_R |= 0x03;
+    GPIO_PORTB_PCTL_R &= ~0xFF;
+    GPIO_PORTB_PCTL_R |= 0x11;
+    GPIO_PORTB_DEN_R |= 0x03;
+    GPIO_PORTB_DIR_R &= ~0x03;
+    GPIO_PORTB_DIR_R |= 0x02;
+
+    cyBot_uart_init_last_half();
+    cyBOT_init_Scan(0b0111);
+    oi_t *sensor_data = oi_alloc();
+    oi_init(sensor_data);
+
+
+         //cyBOT_SERVO_cal();
+          right_calibration_value=295750;
+          left_calibration_value=1288000;
+
+    lcd_printf("Lab 5 Ready\n");
+
+    while (1) {
+        int index = 0;
+        char my_data;
+        char command[100];
+        int i,angle,k;
+        my_data = cyBot_getByte_blocking();
+
+        while (my_data != '\n') {
+            command[index] = my_data;
+            index++;
+            my_data = cyBot_getByte_blocking();
+        }
+
+        command[index] = '\n';
+        command[index + 1] = 0;
+
+        lcd_printf("Got: %s", command);
+        char cmd = command[0];
+
+        if (cmd == 'w') {
+            move_forward(sensor_data, 200,100);
+        }
+        else if (cmd == 's') {
+            move_backward(sensor_data, 200,100);
+        }
+        else if (cmd == 'a') {
+            turn_counterclockwise(sensor_data, 92);
+        }
+        else if (cmd == 'd') {
+            turn_clockwise(sensor_data, 92);
+        }
+        else if (cmd == 'm') {
+            cyBOT_Scan_t scan;
+            float ir_sum = 0;
+            short samples = 5;
+
+            for ( i = 0; i < samples; i++) {
+                cyBOT_Scan(90, &scan);
+                ir_sum += scan.IR_raw_val;
+                timer_waitMillis(50);
+            }
+
+            float ir_avg = ir_sum / samples;
+            float distance_cm = ir_distance(ir_avg);
+
+            lcd_printf("IR: %.0f\nDist: %.2f cm", ir_avg, distance_cm);
+            char buffer[60];
+            sprintf(buffer, "Raw: %.0f\tDist: %.2f cm\r\n", ir_avg, distance_cm);
+            for (i = 0; i < strlen(buffer); i++) {
+                cyBot_sendByte(buffer[i]);
+            }
+        }
+        else if (cmd == 'x') {
+            cyBOT_Scan_t scan;
+            char header[] = "Angle\tRawIR\tDist(cm)\r\n";
+            for ( i = 0; i < strlen(header); i++) cyBot_sendByte(header[i]);
+
+            for (angle = 0; angle <= 180; angle += 2) {
+                float ir_sum = 0;
+                short samples = 3;
+                for ( k = 0; k < samples; k++) {
+                    cyBOT_Scan(angle, &scan);
+                    ir_sum += scan.IR_raw_val;
+                    timer_waitMillis(30);
+                }
+                float ir_avg = ir_sum / samples;
+                float dist = ir_distance(ir_avg);
+                char line[60];
+                sprintf(line, "%d\t%.0f\t%.2f\r\n", angle, ir_avg, dist);
+                for ( i = 0; i < strlen(line); i++) cyBot_sendByte(line[i]);
+            }
+            lcd_printf("Sweep Done");
+        }
+        else if (cmd == 'q') {
+            lcd_printf("Program Ended");
+            oi_free(sensor_data);
+            break;
+        }
+
+        oi_setWheels(0, 0);
+
+        cyBot_sendByte(cmd);
+        if (cmd != '\n') {
+            cyBot_sendByte('\n');
+        }
+    }
+
+    return 0;
+}

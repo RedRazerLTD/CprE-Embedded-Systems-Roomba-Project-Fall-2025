@@ -1,0 +1,540 @@
+******************************************************************************
+                  TI ARM Linker PC v20.2.7                     
+******************************************************************************
+>> Linked Thu Sep 25 12:25:19 2025
+
+OUTPUT FILE NAME:   <lab_3.out>
+ENTRY POINT SYMBOL: "_c_int00_noargs"  address: 00002ec5
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  FLASH                 00000000   00040000  000031e9  0003ce17  R  X
+  SRAM                  20000000   00008000  00000f1e  000070e2  RW X
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    000031f0   000031f0    r-x
+  00000000    00000000    0000026c   0000026c    r-- .intvecs
+  0000026c    0000026c    00002e34   00002e34    r-x .text
+  000030a0    000030a0    00000109   00000109    r-- .const
+  000031b0    000031b0    00000040   00000040    r-- .cinit
+20000000    20000000    00000f25   00000000    rw-
+  20000000    20000000    0000026c   00000000    rw- .vtable
+  20000270    20000270    00000800   00000000    rw- .stack
+  20000a70    20000a70    00000400   00000000    rw- .sysmem
+  20000e70    20000e70    000000a5   00000000    rw- .bss
+  20000f18    20000f18    0000000d   00000000    rw- .data
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    0000026c     
+                  00000000    0000026c     tm4c123gh6pm_startup_ccs.obj (.intvecs)
+
+.text      0    0000026c    00002e34     
+                  0000026c    00000a4e     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:__TI_printfi)
+                  00000cba    00000002                                   : div0.asm.obj (.text)
+                  00000cbc    00000328     lcd.obj (.text)
+                  00000fe4    00000270     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_a)
+                  00001254    00000260     libcybotScan.lib : cyBot_Scan.obj (.text)
+                  000014b4    00000248     Timer.obj (.text)
+                  000016fc    000001ec     libcybotScan.lib : ping.obj (.text)
+                  000018e8    000001d0     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_g)
+                  00001ab8    000001b6                                   : fd_add_t2.asm.obj (.text)
+                  00001c6e    00000002     --HOLE-- [fill = 0]
+                  00001c70    0000015c     libcybotUART.lib : uart.obj (.text)
+                  00001dcc    00000158     libcybotScan.lib : servo.obj (.text)
+                  00001f24    0000013c     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:_pconv_e)
+                  00002060    00000136                                   : fd_div_t2.asm.obj (.text)
+                  00002196    00000002     --HOLE-- [fill = 0]
+                  00002198    00000124     Scanner.obj (.text)
+                  000022bc    00000124     rtsv7M4_T_le_v4SPD16_eabi.lib : _printfi.c.obj (.text:fcvt)
+                  000023e0    00000118     libcybotScan.lib : ir.obj (.text)
+                  000024f8    00000110     rtsv7M4_T_le_v4SPD16_eabi.lib : s_scalbn.c.obj (.text:scalbn)
+                  00002608    000000fc                                   : fd_mul_t2.asm.obj (.text)
+                  00002704    000000b1                                   : _printfi.c.obj (.text:_ltostr)
+                  000027b5    00000001     --HOLE-- [fill = 0]
+                  000027b6    0000009c                                   : memcpy_t2.asm.obj (.text)
+                  00002852    00000096                                   : ull_div_t2.asm.obj (.text)
+                  000028e8    00000086                                   : fd_cmp_t2.asm.obj (.text:__aeabi_cdcmple)
+                  0000296e    00000086                                   : fd_cmp_t2.asm.obj (.text:__aeabi_cdrcmple)
+                  000029f4    0000007a                                   : memset_t2.asm.obj (.text)
+                  00002a6e    0000006e                                   : _printfi.c.obj (.text:_mcpy)
+                  00002adc    00000068                                   : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  00002b44    00000064                                   : s_frexp.c.obj (.text:frexp)
+                  00002ba8    00000056                                   : _printfi.c.obj (.text:_pconv_f)
+                  00002bfe    00000054                                   : _ltoa.c.obj (.text:__TI_ltoa)
+                  00002c52    00000052                                   : _printfi.c.obj (.text:_ecpy)
+                  00002ca4    00000052     main.obj (.text)
+                  00002cf6    00000002     --HOLE-- [fill = 0]
+                  00002cf8    0000004c     rtsv7M4_T_le_v4SPD16_eabi.lib : atoi.c.obj (.text:atoi)
+                  00002d44    00000048                                   : fd_toi_t2.asm.obj (.text)
+                  00002d8c    00000044                                   : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  00002dd0    00000040                                   : sprintf.c.obj (.text:sprintf)
+                  00002e10    00000040                                   : vsnprintf.c.obj (.text:vsnprintf)
+                  00002e50    0000003e                                   : _printfi.c.obj (.text:_fcpy)
+                  00002e8e    00000002     --HOLE-- [fill = 0]
+                  00002e90    00000034     driverlib.lib : interrupt.obj (.text:IntRegister)
+                  00002ec4    00000034     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.text:_c_int00_noargs:_c_int00_noargs)
+                  00002ef8    00000030                                   : vsnprintf.c.obj (.text:_outs)
+                  00002f28    0000002e                                   : i_tofd_t2.asm.obj (.text)
+                  00002f56    0000001c                                   : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset:__TI_zero_init_nomemset)
+                  00002f72    0000001c                                   : memccpy.c.obj (.text:memccpy)
+                  00002f8e    0000001a                                   : s_copysign.c.obj (.text:copysign)
+                  00002fa8    00000018                                   : vsnprintf.c.obj (.text:_outc)
+                  00002fc0    00000018                                   : sprintf.c.obj (.text:_outs)
+                  00002fd8    00000018                                   : strcmp.c.obj (.text:strcmp)
+                  00002ff0    00000016                                   : strchr.c.obj (.text:strchr)
+                  00003006    00000014                                   : strcpy.c.obj (.text:strcpy)
+                  0000301a    00000014                                   : strlen.c.obj (.text:strlen)
+                  0000302e    00000012                                   : wcslen.c.obj (.text:wcslen)
+                  00003040    00000010     driverlib.lib : interrupt.obj (.text:IntMasterEnable)
+                  00003050    00000010     lcd.obj (.text:lcd_clear)
+                  00003060    0000000e     rtsv7M4_T_le_v4SPD16_eabi.lib : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  0000306e    0000000c     driverlib.lib : cpu.obj (.text:CPUcpsie)
+                  0000307a    0000000c     tm4c123gh6pm_startup_ccs.obj (.text)
+                  00003086    0000000a     rtsv7M4_T_le_v4SPD16_eabi.lib : sprintf.c.obj (.text:_outc)
+                  00003090    00000008                                   : errno.c.obj (.text:__aeabi_errno_addr)
+                  00003098    00000004                                   : pre_init.c.obj (.text:_system_pre_init)
+                  0000309c    00000004                                   : exit.c.obj (.text:abort:abort)
+
+.const     0    000030a0    00000109     
+                  000030a0    00000101     rtsv7M4_T_le_v4SPD16_eabi.lib : ctype.c.obj (.const:.string:_ctypes_)
+                  000031a1    00000004     lcd.obj (.const:.string:lineAddress$1)
+                  000031a5    00000004     lcd.obj (.const:.string:lineAddresses$2)
+
+.cinit     0    000031b0    00000040     
+                  000031b0    0000000c     (__TI_handler_table)
+                  000031bc    00000004     --HOLE-- [fill = 0]
+                  000031c0    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  000031c8    00000008     (.cinit..vtable.load) [load image, compression = zero_init]
+                  000031d0    00000007     (.cinit..data.load) [load image, compression = lzss]
+                  000031d7    00000001     --HOLE-- [fill = 0]
+                  000031d8    00000018     (__TI_cinit_table)
+
+.init_array 
+*          0    00000000    00000000     UNINITIALIZED
+
+.vtable    0    20000000    0000026c     UNINITIALIZED
+                  20000000    0000026c     driverlib.lib : interrupt.obj (.vtable)
+
+.stack     0    20000270    00000800     UNINITIALIZED
+                  20000270    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : boot_cortex_m.c.obj (.stack)
+                  20000274    000007fc     --HOLE--
+
+.sysmem    0    20000a70    00000400     UNINITIALIZED
+                  20000a70    00000010     rtsv7M4_T_le_v4SPD16_eabi.lib : memory.c.obj (.sysmem)
+                  20000a80    000003f0     --HOLE--
+
+.bss       0    20000e70    000000a5     UNINITIALIZED
+                  20000e70    00000054     lcd.obj (.bss:lastbuffer$3)
+                  20000ec4    00000034     (.common:isr_char_buffer)
+                  20000ef8    00000004     (.common:_timeout_ticks)
+                  20000efc    00000004     (.common:fallingEdge)
+                  20000f00    00000004     (.common:isr_int_value)
+                  20000f04    00000004     (.common:left_calibration_value)
+                  20000f08    00000004     (.common:pulseLength)
+                  20000f0c    00000004     (.common:right_calibration_value)
+                  20000f10    00000004     (.common:risingEdge)
+                  20000f14    00000001     (.common:isRisingEdge)
+
+.data      0    20000f18    0000000d     UNINITIALIZED
+                  20000f18    00000004     libcybotScan.lib : cyBot_Scan.obj (.data)
+                  20000f1c    00000004     libcybotUART.lib : uart.obj (.data)
+                  20000f20    00000004     rtsv7M4_T_le_v4SPD16_eabi.lib : errno.c.obj (.data)
+                  20000f24    00000001     Timer.obj (.data)
+
+__llvm_prf_cnts 
+*          0    20000000    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                         code    ro data   rw data
+       ------                         ----    -------   -------
+    .\
+       lcd.obj                        824     8         84     
+       tm4c123gh6pm_startup_ccs.obj   12      620       0      
+       Timer.obj                      584     0         5      
+       Scanner.obj                    292     0         8      
+       main.obj                       82      0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         1794    628       97     
+                                                               
+    ../libcybotScan.lib
+       cyBot_Scan.obj                 608     0         4      
+       ping.obj                       492     0         13     
+       servo.obj                      344     0         0      
+       ir.obj                         280     0         4      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         1724    0         21     
+                                                               
+    ../libcybotUART.lib
+       uart.obj                       348     0         56     
+    +--+------------------------------+-------+---------+---------+
+       Total:                         348     0         56     
+                                                               
+    C:/ti/TivaWare_C_Series-2.2.0.295/driverlib/ccs/Debug/driverlib.lib
+       interrupt.obj                  68      0         620    
+       cpu.obj                        12      0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         80      0         620    
+                                                               
+    C:\ti\ccs1271\ccs\tools\compiler\ti-cgt-arm_20.2.7.LTS\lib\rtsv7M4_T_le_v4SPD16_eabi.lib
+       _printfi.c.obj                 4851    0         0      
+       fd_add_t2.asm.obj              438     0         0      
+       fd_div_t2.asm.obj              310     0         0      
+       s_scalbn.c.obj                 272     0         0      
+       fd_cmp_t2.asm.obj              268     0         0      
+       ctype.c.obj                    0       257       0      
+       fd_mul_t2.asm.obj              252     0         0      
+       memcpy_t2.asm.obj              156     0         0      
+       ull_div_t2.asm.obj             150     0         0      
+       vsnprintf.c.obj                136     0         0      
+       memset_t2.asm.obj              122     0         0      
+       copy_decompress_lzss.c.obj     104     0         0      
+       s_frexp.c.obj                  100     0         0      
+       sprintf.c.obj                  98      0         0      
+       _ltoa.c.obj                    84      0         0      
+       atoi.c.obj                     76      0         0      
+       fd_toi_t2.asm.obj              72      0         0      
+       autoinit.c.obj                 68      0         0      
+       boot_cortex_m.c.obj            52      0         0      
+       i_tofd_t2.asm.obj              46      0         0      
+       copy_zero_init.c.obj           28      0         0      
+       memccpy.c.obj                  28      0         0      
+       s_copysign.c.obj               26      0         0      
+       strcmp.c.obj                   24      0         0      
+       strchr.c.obj                   22      0         0      
+       strcpy.c.obj                   20      0         0      
+       strlen.c.obj                   20      0         0      
+       wcslen.c.obj                   18      0         0      
+       copy_decompress_none.c.obj     14      0         0      
+       errno.c.obj                    8       0         4      
+       exit.c.obj                     4       0         0      
+       pre_init.c.obj                 4       0         0      
+       div0.asm.obj                   2       0         0      
+    +--+------------------------------+-------+---------+---------+
+       Total:                         7873    257       4      
+                                                               
+       Heap:                          0       0         1024   
+       Stack:                         0       0         2048   
+       Linker Generated:              0       59        0      
+    +--+------------------------------+-------+---------+---------+
+       Grand Total:                   11819   944       3870   
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 000031d8 records: 3, size/record: 8, table size: 24
+	.bss: load addr=000031c0, load size=00000008 bytes, run addr=20000e70, run size=000000a5 bytes, compression=zero_init
+	.vtable: load addr=000031c8, load size=00000008 bytes, run addr=20000000, run size=0000026c bytes, compression=zero_init
+	.data: load addr=000031d0, load size=00000007 bytes, run addr=20000f18, run size=0000000d bytes, compression=lzss
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 000031b0 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_zero_init
+	index: 1, handler: __TI_decompress_lzss
+	index: 2, handler: __TI_decompress_none
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                          
+-------   ----                          
+00002479  ADC0SS0_Handler               
+0000309d  C$$EXIT                       
+0000306f  CPUcpsie                      
+00003041  IntMasterEnable               
+00002e91  IntRegister                   
+0000307b  ResetISR                      
+000017ed  TIMER3B_Handler               
+20000a70  __STACK_END                   
+00000800  __STACK_SIZE                  
+20000470  __STACK_TOP                   
+00000400  __SYSMEM_SIZE                 
+000031d8  __TI_CINIT_Base               
+000031f0  __TI_CINIT_Limit              
+000031b0  __TI_Handler_Table_Base       
+000031bc  __TI_Handler_Table_Limit      
+00002d8d  __TI_auto_init_nobinit_nopinit
+00002add  __TI_decompress_lzss          
+00003061  __TI_decompress_none          
+00002bff  __TI_ltoa                     
+ffffffff  __TI_pprof_out_hndl           
+0000026d  __TI_printfi                  
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+00000000  __TI_static_base__            
+00002f57  __TI_zero_init_nomemset       
+000028e9  __aeabi_cdcmpeq               
+000028e9  __aeabi_cdcmple               
+0000296f  __aeabi_cdrcmple              
+00002d45  __aeabi_d2iz                  
+00001ac3  __aeabi_dadd                  
+00002061  __aeabi_ddiv                  
+00002609  __aeabi_dmul                  
+00001ab9  __aeabi_dsub                  
+00003091  __aeabi_errno_addr            
+00002f29  __aeabi_i2d                   
+00000cbb  __aeabi_idiv0                 
+00000cbb  __aeabi_ldiv0                 
+000029f5  __aeabi_memclr                
+000029f5  __aeabi_memclr4               
+000029f5  __aeabi_memclr8               
+000027b7  __aeabi_memcpy                
+000027b7  __aeabi_memcpy4               
+000027b7  __aeabi_memcpy8               
+000029f7  __aeabi_memset                
+000029f7  __aeabi_memset4               
+000029f7  __aeabi_memset8               
+00002853  __aeabi_uldivmod              
+ffffffff  __binit__                     
+ffffffff  __c_args__                    
+UNDEFED   __mpu_init                    
+20000270  __stack                       
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_cnts        
+00002ec5  _c_int00_noargs               
+000030a0  _ctypes_                      
+20000f24  _running                      
+20000a70  _sys_memory                   
+UNDEFED   _system_post_cinit            
+00003099  _system_pre_init              
+20000ef8  _timeout_ticks                
+0000309d  abort                         
+00002cf9  atoi                          
+ffffffff  binit                         
+00002f8f  copysign                      
+00002f8f  copysignl                     
+0000132d  cyBOT_SERVO_cal               
+000012bb  cyBOT_Scan                    
+00001263  cyBOT_init_Scan               
+20000f18  cyBOT_scan_features           
+00001255  cyBOT_scan_version            
+00001d79  cyBot_UART1_Handler           
+00001d5f  cyBot_getByte                 
+00001c71  cyBot_sendByte                
+00001d41  cyBot_uart_flush              
+00001caf  cyBot_uart_init               
+00001c97  cyBot_uart_sendBuffer         
+00001c7d  cyBot_uart_sendStr            
+20000f20  errno                         
+20000efc  fallingEdge                   
+00002b45  frexp                         
+00002b45  frexpl                        
+20000000  g_pfnRAMVectors               
+00000000  g_pfnVectors                  
+0000248f  ir_enableInterrupt            
+00002471  ir_getDistance                
+00002449  ir_getValue                   
+000023e1  ir_init                       
+20000f14  isRisingEdge                  
+20000ec4  isr_char_buffer               
+20000f1c  isr_counter                   
+20000f00  isr_int_value                 
+00003051  lcd_clear                     
+00000e91  lcd_gotoLine                  
+00000cf9  lcd_init                      
+00000ef7  lcd_printf                    
+00000db9  lcd_putc                      
+00000df1  lcd_puts                      
+00000cbd  lcd_reverseNibble             
+00000e0f  lcd_sendCommand               
+00000e4d  lcd_sendNibble                
+00000eb9  lcd_setCursorPos              
+000024f9  ldexp                         
+000024f9  ldexpl                        
+20000f04  left_calibration_value        
+00002ca5  main                          
+00002f73  memccpy                       
+000027b7  memcpy                        
+000029fd  memset                        
+0000183f  ping_getDistance              
+000016fd  ping_init                     
+00001783  ping_trigger                  
+20000f08  pulseLength                   
+20000f0c  right_calibration_value       
+20000f10  risingEdge                    
+000024f9  scalbn                        
+000024f9  scalbnl                       
+00002201  scanner_getch                 
+000021e9  scanner_init                  
+0000220b  scanner_scan_and_print        
+000021d1  scanner_set_calibration       
+00001dcd  servo_init                    
+00001e5d  servo_move                    
+00001ebd  servo_setPWM                  
+00001e51  servo_stop                    
+00002dd1  sprintf                       
+00002ff1  strchr                        
+00002fd9  strcmp                        
+00003007  strcpy                        
+0000301b  strlen                        
+000015d3  timer_getMicros               
+0000157b  timer_getMillis               
+000014b5  timer_init                    
+00001557  timer_pause                   
+00001569  timer_resume                  
+0000152d  timer_stop                    
+0000162d  timer_waitMicros              
+0000165f  timer_waitMillis              
+00002e11  vsnprintf                     
+0000302f  wcslen                        
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                          
+-------   ----                          
+00000000  __TI_static_base__            
+00000000  g_pfnVectors                  
+0000026d  __TI_printfi                  
+00000400  __SYSMEM_SIZE                 
+00000800  __STACK_SIZE                  
+00000cbb  __aeabi_idiv0                 
+00000cbb  __aeabi_ldiv0                 
+00000cbd  lcd_reverseNibble             
+00000cf9  lcd_init                      
+00000db9  lcd_putc                      
+00000df1  lcd_puts                      
+00000e0f  lcd_sendCommand               
+00000e4d  lcd_sendNibble                
+00000e91  lcd_gotoLine                  
+00000eb9  lcd_setCursorPos              
+00000ef7  lcd_printf                    
+00001255  cyBOT_scan_version            
+00001263  cyBOT_init_Scan               
+000012bb  cyBOT_Scan                    
+0000132d  cyBOT_SERVO_cal               
+000014b5  timer_init                    
+0000152d  timer_stop                    
+00001557  timer_pause                   
+00001569  timer_resume                  
+0000157b  timer_getMillis               
+000015d3  timer_getMicros               
+0000162d  timer_waitMicros              
+0000165f  timer_waitMillis              
+000016fd  ping_init                     
+00001783  ping_trigger                  
+000017ed  TIMER3B_Handler               
+0000183f  ping_getDistance              
+00001ab9  __aeabi_dsub                  
+00001ac3  __aeabi_dadd                  
+00001c71  cyBot_sendByte                
+00001c7d  cyBot_uart_sendStr            
+00001c97  cyBot_uart_sendBuffer         
+00001caf  cyBot_uart_init               
+00001d41  cyBot_uart_flush              
+00001d5f  cyBot_getByte                 
+00001d79  cyBot_UART1_Handler           
+00001dcd  servo_init                    
+00001e51  servo_stop                    
+00001e5d  servo_move                    
+00001ebd  servo_setPWM                  
+00002061  __aeabi_ddiv                  
+000021d1  scanner_set_calibration       
+000021e9  scanner_init                  
+00002201  scanner_getch                 
+0000220b  scanner_scan_and_print        
+000023e1  ir_init                       
+00002449  ir_getValue                   
+00002471  ir_getDistance                
+00002479  ADC0SS0_Handler               
+0000248f  ir_enableInterrupt            
+000024f9  ldexp                         
+000024f9  ldexpl                        
+000024f9  scalbn                        
+000024f9  scalbnl                       
+00002609  __aeabi_dmul                  
+000027b7  __aeabi_memcpy                
+000027b7  __aeabi_memcpy4               
+000027b7  __aeabi_memcpy8               
+000027b7  memcpy                        
+00002853  __aeabi_uldivmod              
+000028e9  __aeabi_cdcmpeq               
+000028e9  __aeabi_cdcmple               
+0000296f  __aeabi_cdrcmple              
+000029f5  __aeabi_memclr                
+000029f5  __aeabi_memclr4               
+000029f5  __aeabi_memclr8               
+000029f7  __aeabi_memset                
+000029f7  __aeabi_memset4               
+000029f7  __aeabi_memset8               
+000029fd  memset                        
+00002add  __TI_decompress_lzss          
+00002b45  frexp                         
+00002b45  frexpl                        
+00002bff  __TI_ltoa                     
+00002ca5  main                          
+00002cf9  atoi                          
+00002d45  __aeabi_d2iz                  
+00002d8d  __TI_auto_init_nobinit_nopinit
+00002dd1  sprintf                       
+00002e11  vsnprintf                     
+00002e91  IntRegister                   
+00002ec5  _c_int00_noargs               
+00002f29  __aeabi_i2d                   
+00002f57  __TI_zero_init_nomemset       
+00002f73  memccpy                       
+00002f8f  copysign                      
+00002f8f  copysignl                     
+00002fd9  strcmp                        
+00002ff1  strchr                        
+00003007  strcpy                        
+0000301b  strlen                        
+0000302f  wcslen                        
+00003041  IntMasterEnable               
+00003051  lcd_clear                     
+00003061  __TI_decompress_none          
+0000306f  CPUcpsie                      
+0000307b  ResetISR                      
+00003091  __aeabi_errno_addr            
+00003099  _system_pre_init              
+0000309d  C$$EXIT                       
+0000309d  abort                         
+000030a0  _ctypes_                      
+000031b0  __TI_Handler_Table_Base       
+000031bc  __TI_Handler_Table_Limit      
+000031d8  __TI_CINIT_Base               
+000031f0  __TI_CINIT_Limit              
+20000000  __start___llvm_prf_cnts       
+20000000  __stop___llvm_prf_cnts        
+20000000  g_pfnRAMVectors               
+20000270  __stack                       
+20000470  __STACK_TOP                   
+20000a70  __STACK_END                   
+20000a70  _sys_memory                   
+20000ec4  isr_char_buffer               
+20000ef8  _timeout_ticks                
+20000efc  fallingEdge                   
+20000f00  isr_int_value                 
+20000f04  left_calibration_value        
+20000f08  pulseLength                   
+20000f0c  right_calibration_value       
+20000f10  risingEdge                    
+20000f14  isRisingEdge                  
+20000f18  cyBOT_scan_features           
+20000f1c  isr_counter                   
+20000f20  errno                         
+20000f24  _running                      
+ffffffff  __TI_pprof_out_hndl           
+ffffffff  __TI_prof_data_size           
+ffffffff  __TI_prof_data_start          
+ffffffff  __binit__                     
+ffffffff  __c_args__                    
+ffffffff  binit                         
+UNDEFED   __mpu_init                    
+UNDEFED   _system_post_cinit            
+
+[139 symbols]
